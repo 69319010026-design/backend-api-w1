@@ -1,14 +1,25 @@
-# ระบบแจ้งซ่อมคอมพิวเตอร์และอุปกรณ์ของวิทยาลัย (Back-End API)
+# backend-api-w1 : Repair API ระบบแจ้งซ่อมคอมพิวเตอร์
+ผู้จัดทำ: นายปธานิน มาอ้น 69319010026 ชั้น ปวส.1
 
-รายวิชา 31901-2005 การพัฒนาซอฟต์แวร์ด้วยเทคโนโลยี Back-End (หน่วยที่ 1)
+## วิธีรันโปรเจกต์
+1. npm install
+2. npm run dev
+3. เปิด http://localhost:3000/api/v1/repair-requests
+## ตํารําง Endpoint
 
-## ผู้จัดทำ
-- **นายปธานิน มาอ้น:**
-- **69319010026** 
+| Use Case | Method | Endpoint | Status Code |
+|---|---|---|---|
+| ดูรํายกํารงํานรอซ่อม | GET | /api/v1/repair-requests | 200 |
+| ดูรํายละเอียดค ําขอ | GET | /api/v1/repair-requests/:id | 200, 404 |
+| แจ้งซ่อม | POST | /api/v1/repair-requests | 201, 400 |
+| รับงําน/อัปเดตสถํานะ | PUT | /api/v1/repair-requests/:id | 200, 400, 404 |
+| ยกเลิกค ําขอ | DELETE | /api/v1/repair-requests/:id | 204, 404, 409 |
+## ตัวอย่ําง Body ส ําหรับแจ้งซ่อม
+{ "computerId": "LAB2-PC05", "roomId": "LAB2", "reporterId": "tch001", "symptom":
+"จอฟ้ําแล้วรีสตําร์ทเอง" }
 
-## โครงสร้างโปรเจกต์
-- `docs/uml/` : เก็บไฟล์ออกแบบ Use Case Diagram และ Class Diagram (.drawio, .png)
-- `src/routes/` : จัดการเส้นทาง API Endpoint
-- `src/controllers/` : จัดการ Logic การทำงานของระบบ
-- `src/models/` : จัดการโครงสร้างข้อมูลและฐานข้อมูล
-- `src/config/` : ไฟล์ตั้งค่าระบบและการเชื่อมต่อฐานข้อมูล
+## กํารทดสอบ
+น ําเข้ํา docs/postman/Repair-API.postman_collection.json ใน Postman แล้วกด Run collection
+## แผนภําพ UML
+- docs/uml/usecase.png
+- docs/uml/class-diagram.png
